@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITK Rheinland - Schulrouten-Planer Neuss</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: #f5f5f7; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; color: #0066CC; margin-bottom: 30px; }
+        .section { background: #2d2d2d; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #a1a1a6; font-weight: bold; }
+        select { width: 100%; padding: 12px; background: #1a1a1a; color: #f5f5f7; border: 1px solid #3a3a3c; border-radius: 8px; font-size: 15px; margin-bottom: 15px; }
+        button { padding: 12px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-right: 10px; margin-bottom: 10px; }
+        .btn-pickup { background: #0066CC; color: white; }
+        .btn-delivery { background: #3399FF; color: white; }
+        .btn-optimize { background: #0066CC; color: white; }
+        .btn-clear { background: #666; color: white; }
+        .btn-nav { background: #0066CC; color: white; width: 100%; }
+        .route-item { background: #1a1a1a; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .route-number { display: inline-block; background: #0066CC; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 10px; }
+        .route-meta { margin-top: 5px; font-size: 12px; color: #a1a1a6; }
+        .btn-remove { background: #ff3b30; color: white; padding: 5px 15px; float: right; }
+        .empty { text-align: center; padding: 40px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Schulrouten-Planer Neuss</h1>
+
+```
+    <div class="section">
+        <label>Startpunkt</label>
+        <select id="startPoint">
+            <option value="current">Aktueller Standort</option>
+            <option value="Hamfelddamm 4, 41469 Neuss" selected>ITK Rheinland</option>
+        </select>
+        
+        <label>Schule auswählen</label>
+        <select id="schoolSelect">
+            <option value="">-- Bitte wählen --</option>
+            <option value="0">Adolf-Clarenbach-Schule (ITaS: 446)</option>
+            <option value="1">Albert-Schweitzer-Schule (ITaS: 452)</option>
+            <option value="2">Alexander-v.-Humboldt-Gymnasium (ITaS: 491)</option>
+            <option value="3">Burgunderschule (ITaS: 432)</option>
+            <option value="4">Comenius-Schule (ITaS: 473)</option>
+            <option value="5">Die Brücke (ITaS: 447)</option>
+            <option value="6">Die Brücke Dep (ITaS: 4471)</option>
+            <option value="7">Dreikönigenschule (ITaS: 434)</option>
+            <option value="8">Friedrich-von-Bodelschwingh-Schule (ITaS: 448)</option>
+            <option value="9">Ganztagsrealschule Norf (ITaS: 484)</option>
+            <option value="10">Gebrüder-Grimm-Schule (ITaS: 454)</option>
+            <option value="11">Gesamtschule an der Erft (ITaS: 496)</option>
+            <option value="12">Gesamtschule an der Erft Dep (ITaS: 4961)</option>
+            <option value="13">Gesamtschule Nordstadt (ITaS: 497)</option>
+            <option value="14">Gesamtschule Nordstadt Dep (ITaS: 4971)</option>
+            <option value="15">Gesamtschule Norf (ITaS: 498)</option>
+            <option value="16">Geschwister-Scholl-Grundschule (ITaS: 459)</option>
+            <option value="17">Görresschule (ITaS: 436)</option>
+            <option value="18">Grundschule Allerheiligen (ITaS: 453)</option>
+            <option value="19">Gymnasium Norf (ITaS: 494)</option>
+            <option value="20">Herbert-Karrenberg-Schule (ITaS: 476)</option>
+            <option value="21">Janusz-Korczak-Gesamtschule (ITaS: 495)</option>
+            <option value="22">Janusz-Korczak-Gesamtschule Dep (ITaS: 4951)</option>
+            <option value="23">Karl-Kreiner-Schule (ITaS: 444)</option>
+            <option value="24">Kreuzschule (ITaS: 440)</option>
+            <option value="25">Kyburg (ITaS: 430)</option>
+            <option value="26">Leoschule (ITaS: 441)</option>
+            <option value="27">Marie-Curie-Gymnasium (ITaS: 493)</option>
+            <option value="28">Marie-Curie-Gymnasium Dep (ITaS: 4931)</option>
+            <option value="29">Martin-Luther-Schule (ITaS: 449)</option>
+            <option value="30">Martinus-Schule Holzheim (ITaS: 455)</option>
+            <option value="31">Maximilian-Kolbe-Schule (ITaS: 462)</option>
+            <option value="32">Münsterschule (ITaS: 443)</option>
+            <option value="33">Nelly-Sachs-Gymnasium (ITaS: 492)</option>
+            <option value="34">Pestalozzischule (ITaS: 437)</option>
+            <option value="35">Quirinus-Gymnasium (ITaS: 489)</option>
+            <option value="36">Realschule Holzheim (ITaS: 486)</option>
+            <option value="37">Rita-Süssmuth-Realschule</option>
+            <option value="38">Realschule Südstadt (ITaS: 483)</option>
+            <option value="39">Richard-Schirrman-Schule (ITaS: 457)</option>
+            <option value="40">Sekundarschule Neuss (ITaS: 472)</option>
+            <option value="41">St.-Andreas-Schule (ITaS: 458)</option>
+            <option value="42">St.-Hubertus-Schule (ITaS: 438)</option>
+            <option value="43">St.-Konrad-Schule (ITaS: 439)</option>
+            <option value="44">St.-Martinus-Schule (ITaS: 442)</option>
+            <option value="45">St.-Stephanus-Schule (ITaS: 456)</option>
+            <option value="46">St.Peter-Schule (ITaS: 460)</option>
+            <option value="47">Theodor-Schwann-Kolleg (ITaS: 488)</option>
+            <option value="48">VHS Neuss (ITaS: 499)</option>
+        </select>
+        
+        <button class="btn-pickup" onclick="addStop('pickup')">Abholung hinzufügen</button>
+        <button class="btn-delivery" onclick="addStop('delivery')">Lieferung hinzufügen</button>
+    </div>
+    
+    <div class="section">
+        <h3>Route (<span id="count">0</span> Stopps)</h3>
+        <div id="routeList"></div>
+    </div>
+    
+    <div class="section">
+        <button class="btn-optimize" onclick="optimize()">Route optimieren</button>
+        <button class="btn-clear" onclick="clearAll()">Alle löschen</button>
+        <br><br>
+        <button class="btn-nav" id="navBtn" onclick="openMaps()" disabled>In Google Maps öffnen</button>
+    </div>
+</div>
+
+<script>
+    var schools = [
+        {itas:'446',name:'Adolf-Clarenbach-Schule',address:'Clarenbachplatz 1, 41462 Neuss',email:'dib.104164@brd.nrw.schule'},
+        {itas:'452',name:'Albert-Schweitzer-Schule',address:'Tulpenstr. 66, 41466 Neuss',email:'dib.104103@brd.nrw.schule'},
+        {itas:'491',name:'Alexander-v.-Humboldt-Gymnasium',address:'Bergheimer Str. 233, 41464 Neuss',email:'dib.165165@brd.nrw.schule'},
+        {itas:'432',name:'Burgunderschule',address:'Burgunderstr. 1, 41462 Neuss',email:'dib.104280@brd.nrw.schule'},
+        {itas:'473',name:'Comenius-Schule',address:'Weberstr. 90a, 41464 Neuss',email:'dib.100052@brd.nrw.schule'},
+        {itas:'447',name:'Die Brücke',address:'Weißenberger Weg 151, 41462 Neuss',email:'dib.104188@brd.nrw.schule'},
+        {itas:'4471',name:'Die Brücke Dep',address:'Heerderstr. 69, 41460 Neuss',email:'dib.104188@brd.nrw.schule'},
+        {itas:'434',name:'Dreikönigenschule',address:'Im Hammfelddamm 2a, 41460 Neuss',email:'dib.104310@brd.nrw.schule'},
+        {itas:'448',name:'Friedrich-von-Bodelschwingh-Schule',address:'Weberstr. 49, 41464 Neuss',email:'dib.104190@brd.nrw.schule'},
+        {itas:'484',name:'Ganztagsrealschule Norf',address:'Feuerbachweg, 41469 Neuss',email:''},
+        {itas:'454',name:'Gebrüder-Grimm-Schule',address:'Harfferstr. 9-11, 41469 Neuss',email:'dib.183880@brd.nrw.schule'},
+        {itas:'496',name:'Gesamtschule an der Erft',address:'Aurinstr. 59, 41466 Neuss',email:'dib.191486@brd.nrw.schule'},
+        {itas:'4961',name:'Gesamtschule an der Erft Dep',address:'Am Lindenplatz 29, 41466 Neuss',email:'dib.191486@brd.nrw.schule'},
+        {itas:'497',name:'Gesamtschule Nordstadt',address:'Leostr. 37, 41462 Neuss',email:'dib.196174@brd.nrw.schule'},
+        {itas:'4971',name:'Gesamtschule Nordstadt Dep',address:'Kaarster. 14, 41462 Neuss',email:'dib.196174@brd.nrw.schule'},
+        {itas:'498',name:'Gesamtschule Norf',address:'Feuerbachweg 29, 41469 Neuss',email:'dib.198894@brd.nrw.schule'},
+        {itas:'459',name:'Geschwister-Scholl-Grundschule',address:'Ruhrstr. 38, 41469 Neuss',email:'dib.108133@brd.nrw.schule'},
+        {itas:'436',name:'Görresschule',address:'Konrad-Adenauer-Ring 67, 41464 Neuss',email:'dib.104279@brd.nrw.schule'},
+        {itas:'453',name:'Grundschule Allerheiligen',address:'Am Henselsgraben 15, 41470 Neuss',email:'dib.199357@brd.nrw.schule'},
+        {itas:'494',name:'Gymnasium Norf',address:'Eichenallee 8, 41469 Neuss',email:'dib.165785@brd.nrw.schule'},
+        {itas:'476',name:'Herbert-Karrenberg-Schule',address:'Neusser Weyhe 20, 41462 Neuss',email:''},
+        {itas:'495',name:'Janusz-Korczak-Gesamtschule',address:'Platz am Niedertor 6, 41460 Neuss',email:'dib.189868@brd.nrw.schule'},
+        {itas:'4951',name:'Janusz-Korczak-Gesamtschule Dep',address:'Schwannstr. 39, 41460 Neuss',email:'dib.189868@brd.nrw.schule'},
+        {itas:'444',name:'Karl-Kreiner-Schule',address:'Gladbacherstr. 60, 41462 Neuss',email:'dib.104243@brd.nrw.schule'},
+        {itas:'440',name:'Kreuzschule',address:'Sternstr. 43-45, 41460 Neuss',email:'dib.104231@brd.nrw.schule'},
+        {itas:'430',name:'Kyburg',address:'Maximilian-Kolbe-Str. 14, 41466 Neuss',email:'dib.195340@brd.nrw.schule'},
+        {itas:'441',name:'Leoschule',address:'Am Kivitzbusch 30, 41462 Neuss',email:'dib.104220@brd.nrw.schule'},
+        {itas:'493',name:'Marie-Curie-Gymnasium',address:'Jostenallee 49-51, 41462 Neuss',email:'dib.165189@brd.nrw.schule'},
+        {itas:'4931',name:'Marie-Curie-Gymnasium Dep',address:'Annostr. 30, 41462 Neuss',email:'dib.165189@brd.nrw.schule'},
+        {itas:'449',name:'Martin-Luther-Schule',address:'Sternstr. 45, 41460 Neuss',email:'dib.104206@brd.nrw.schule'},
+        {itas:'455',name:'Martinus-Schule Holzheim',address:'Martinstr. 19-21, 41472 Neuss',email:'dib.107700@brd.nrw.schule'},
+        {itas:'462',name:'Maximilian-Kolbe-Schule',address:'Bergheimer Str. 213, 41464 Neuss',email:''},
+        {itas:'443',name:'Münsterschule',address:'Hafenstr. 29, 41460 Neuss',email:'dib.104115@brd.nrw.schule'},
+        {itas:'492',name:'Nelly-Sachs-Gymnasium',address:'Eichendorffstr. 65, 41464 Neuss',email:'dib.165141@brd.nrw.schule'},
+        {itas:'437',name:'Pestalozzischule',address:'Pestalozzistr. 2, 41468 Neuss',email:'dib.104139@brd.nrw.schule'},
+        {itas:'489',name:'Quirinus-Gymnasium',address:'Sternstr. 49, 41460 Neuss',email:'dib.165130@brd.nrw.schule'},
+        {itas:'486',name:'Realschule Holzheim',address:'Reuschenbergerstr. 28a, 41472 Neuss',email:'dib.194293@brd.nrw.schule'},
+        {itas:'',name:'Rita-Süssmuth-Realschule',address:'Gnadentaler Allee 36a, 41468 Neuss',email:'dib.194293@brd.nrw.schule'},
+        {itas:'483',name:'Realschule Südstadt',address:'Weberstr. 90, 41464 Neuss',email:''},
+        {itas:'457',name:'Richard-Schirrman-Schule',address:'Hoistener Schulstr. 13-15, 41469 Neuss',email:'dib.107773@brd.nrw.schule'},
+        {itas:'472',name:'Sekundarschule Neuss',address:'Gnadentaler Allee 36a, 41468 Neuss',email:''},
+        {itas:'458',name:'St.-Andreas-Schule',address:'Norfer Schulstr. 13, 41469 Neuss',email:'dib.108145@brd.nrw.schule'},
+        {itas:'438',name:'St.-Hubertus-Schule',address:'Aurinstr. 57, 41466 Neuss',email:'dib.104292@brd.nrw.schule'},
+        {itas:'439',name:'St.-Konrad-Schule',address:'Löhrerstr. 7, 41468 Neuss',email:'dib.104140@brd.nrw.schule'},
+        {itas:'442',name:'St.-Martinus-Schule',address:'Rheinfährstr. 161, 41468 Neuss',email:'dib.104127@brd.nrw.schule'},
+        {itas:'456',name:'St.-Stephanus-Schule',address:'Birkhofstr. 26, 41472 Neuss',email:'dib.107694@brd.nrw.schule'},
+        {itas:'460',name:'St.Peter-Schule',address:'Rosellener Schulstr. 9, 41470 Neuss',email:'dib.108157@brd.nrw.schule'},
+        {itas:'488',name:'Theodor-Schwann-Kolleg',address:'Lahnstr. 2-4, 41469 Neuss',email:''},
+        {itas:'499',name:'VHS Neuss',address:'Brückstraße 1, 41460 Neuss',email:''}
+    ];
+
+    var route = [];
+
+    function addStop(type) {
+        var sel = document.getElementById('schoolSelect');
+        var idx = sel.value;
+        if (!idx) {
+            alert('Bitte Schule wählen!');
+            return;
+        }
+        var school = schools[parseInt(idx)];
+        route.push({
+            name: school.name,
+            address: school.address,
+            itas: school.itas,
+            email: school.email,
+            type: type
+        });
+        sel.value = '';
+        update();
+    }
+
+    function removeStop(idx) {
+        route.splice(idx, 1);
+        update();
+    }
+
+    function clearAll() {
+        if (route.length > 0 && confirm('Alle löschen?')) {
+            route = [];
+            update();
+        }
+    }
+
+    function optimize() {
+        if (route.length < 2) {
+            alert('Mindestens 2 Stopps nötig!');
+            return;
+        }
+        route.sort(function(a, b) {
+            var plzA = a.address.match(/\d{5}/);
+            var plzB = b.address.match(/\d{5}/);
+            plzA = plzA ? plzA[0] : '';
+            plzB = plzB ? plzB[0] : '';
+            return plzA.localeCompare(plzB);
+        });
+        update();
+        alert('Route optimiert!');
+    }
+
+    function openMaps() {
+        if (route.length === 0) return;
+        var start = document.getElementById('startPoint').value;
+        var url = 'https://www.google.com/maps/dir/';
+        if (start === 'current') {
+            url += 'Current+Location/';
+        } else {
+            url += encodeURIComponent(start) + '/';
+        }
+        for (var i = 0; i < route.length; i++) {
+            url += encodeURIComponent(route[i].address) + '/';
+        }
+        window.open(url, '_blank');
+    }
+
+    function update() {
+        document.getElementById('count').textContent = route.length;
+        var list = document.getElementById('routeList');
+        var navBtn = document.getElementById('navBtn');
+        
+        if (route.length === 0) {
+            list.innerHTML = '<div class="empty">Keine Stopps</div>';
+            navBtn.disabled = true;
+        } else {
+            var html = '';
+            for (var i = 0; i < route.length; i++) {
+                html += '<div class="route-item">';
+                html += '<span class="route-number">' + (i+1) + '</span>';
+                html += '<strong>' + route[i].name + '</strong>';
+                html += '<button class="btn-remove" onclick="removeStop(' + i + ')">✕</button>';
+                html += '<div class="route-meta">';
+                html += (route[i].type === 'pickup' ? '📦 Abholung' : '🚚 Lieferung');
+                if (route[i].itas) html += ' | ITaS: ' + route[i].itas;
+                if (route[i].email) html += ' | ' + route[i].email;
+                html += '</div></div>';
+            }
+            list.innerHTML = html;
+            navBtn.disabled = false;
+        }
+    }
+
+    update();
+</script>
+```
+
+</body>
+</html>
